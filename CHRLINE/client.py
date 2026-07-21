@@ -173,7 +173,8 @@ class CHRLINE(
         if self.customDataId is None:
             self.customDataId = self.mid
         try:
-            system(f"title CHRLINE - {__displayName}")
+            if os.name == "nt":
+                system(f"title CHRLINE - {__displayName}")
         except Exception as _:
             pass
         self.revision = -1
